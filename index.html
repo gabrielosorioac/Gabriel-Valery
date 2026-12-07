@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111318">
+  <meta name="description" content="¿Quién ama más? Una aventura de corazones de Gabriel y Valeria.">
+  <title>Gabriel & Valeria — ¿Quién ama más?</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/heart.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topline">
+      <span class="pixel-star">★ LA AVENTURA ★</span>
+      <span class="tiny-heart">♥</span>
+    </header>
+
+    <section id="homeScreen" class="screen home-screen active">
+      <div class="moon" aria-hidden="true"></div>
+      <div class="title-block">
+        <p class="eyebrow">UNA AVENTURA DE DOS CORAZONES</p>
+        <h1>Gabriel <span>&</span> Valeria</h1>
+        <h2>¿QUIÉN AMA MÁS?</h2>
+        <p class="subtitle">Dos jugadores. Dos rondas. Muchos corazones.</p>
+      </div>
+      <div class="home-couple">
+        <img src="assets/gabriel.png" alt="Personaje de Gabriel">
+        <span class="floating-heart">♥</span>
+        <img src="assets/valeria.png" alt="Personaje de Valeria">
+      </div>
+      <button id="startButton" class="primary-button">▶ INICIAR JUEGO</button>
+      <p class="small-note">Una historia de Gabriel y Valeria ♥</p>
+      <div class="cityline" aria-hidden="true"></div>
+    </section>
+
+    <section id="selectScreen" class="screen select-screen">
+      <div class="moon small-moon" aria-hidden="true"></div>
+      <h2 class="section-title">PREPÁRENSE PARA JUGAR</h2>
+      <p class="screen-copy">Cada uno tendrá su turno. ¡El reto comienza con Valeria!</p>
+      <div class="character-cards">
+        <article class="character-card selected">
+          <img src="assets/valeria.png" alt="Valeria">
+          <h3>VALERIA</h3>
+          <p>Ronda 1</p>
+        </article>
+        <article class="character-card">
+          <img src="assets/gabriel.png" alt="Gabriel">
+          <h3>GABRIEL</h3>
+          <p>Ronda 2</p>
+        </article>
+      </div>
+      <div class="rules">
+        <span>↑ / TOCAR = SALTAR</span>
+        <span>♥ = 1 CORAZÓN</span>
+        <span>PIEDRAS Y ÁRBOLES = OBSTÁCULOS</span>
+      </div>
+      <button id="beginButton" class="primary-button">COMENZAR RETO</button>
+      <button id="backButton" class="text-button">Volver</button>
+    </section>
+
+    <section id="gameScreen" class="screen game-screen">
+      <div class="game-hud">
+        <div class="round-label" id="roundLabel">RONDA 1 · VALERIA</div>
+        <div class="score-label">♥ <strong id="liveScore">0</strong></div>
+        <button id="pauseButton" class="pause-button" aria-label="Pausar">Ⅱ</button>
+      </div>
+      <canvas id="gameCanvas" width="900" height="320" aria-label="Videojuego de saltar obstáculos y recoger corazones"></canvas>
+      <div class="game-hint" id="gameHint">TOCA LA PANTALLA O PRESIONA ESPACIO PARA SALTAR</div>
+      <div id="pauseOverlay" class="overlay hidden">
+        <div class="dialog">
+          <h2>JUEGO EN PAUSA</h2>
+          <button id="resumeButton" class="primary-button">CONTINUAR</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="roundEndScreen" class="screen result-screen">
+      <div class="trophy">★</div>
+      <h2 id="roundEndTitle">¡RONDA TERMINADA!</h2>
+      <p id="roundEndText">Valeria consiguió:</p>
+      <div class="big-score"><span id="roundScore">0</span> <span>♥</span></div>
+      <button id="nextRoundButton" class="primary-button">SIGUIENTE RONDA</button>
+    </section>
+
+    <section id="finalScreen" class="screen final-screen">
+      <div class="trophy">🏆</div>
+      <h2>RESULTADO FINAL</h2>
+      <div class="final-characters">
+        <img src="assets/valeria.png" alt="Valeria">
+        <img src="assets/gabriel.png" alt="Gabriel">
+      </div>
+      <div class="scoreboard">
+        <div class="score-card">
+          <span>VALERIA</span>
+          <strong id="valeriaFinal">0</strong>
+          <b>♥</b>
+        </div>
+        <div class="score-card">
+          <span>GABRIEL</span>
+          <strong id="gabrielFinal">0</strong>
+          <b>♥</b>
+        </div>
+      </div>
+      <h3 id="winnerText">¡GANÓ VALERIA!</h3>
+      <p class="love-line" id="loveLine">¿Ya viste que yo te amo más? ♥</p>
+      <p class="tie-line hidden" id="tieLine">Parece que estamos igual de enamorados. ♥</p>
+      <button id="playAgainButton" class="primary-button">VOLVER A JUGAR</button>
+    </section>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
